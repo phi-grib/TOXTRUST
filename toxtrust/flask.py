@@ -401,3 +401,19 @@ def returnDataCombinationPlot(endpointName):
     
     success, result = e.dataCombinationPlot()
     return success, result
+
+def deleteCombinationAndEvidence(endpointName):
+    
+    """
+    Deletes all evidence and combination results from the endpoint.
+    """
+    
+    e = Endpoint(endpointName)
+    e.load()
+    
+    success, message = e.deleteCombinationAndEvidence()
+    if not success:
+        return False, message
+    
+    e.save()
+    return True, message

@@ -504,5 +504,13 @@ class Endpoint:
             
         else:
             return False, 'Results to display not available'
+
+    def deleteCombinationAndEvidence(self):
+        self.deleteCombination()
+        keys_to_delete = list(self.evidence.keys())
+        for id in keys_to_delete:
+            self.deleteEvidence(id)
+        
+        return True, 'Combination and evidence pieces removed'
         
         
